@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/home/willow/code/software-CA3/software-CA3.csproj": {}
+    "/home/willow/code/Software-CA3/software-CA3.csproj": {}
   },
   "projects": {
-    "/home/willow/code/software-CA3/software-CA3.csproj": {
+    "/home/willow/code/Software-CA3/software-CA3.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/willow/code/software-CA3/software-CA3.csproj",
+        "projectUniqueName": "/home/willow/code/Software-CA3/software-CA3.csproj",
         "projectName": "software-CA3",
-        "projectPath": "/home/willow/code/software-CA3/software-CA3.csproj",
+        "projectPath": "/home/willow/code/Software-CA3/software-CA3.csproj",
         "packagesPath": "/home/willow/.nuget/packages/",
-        "outputPath": "/home/willow/code/software-CA3/obj/",
+        "outputPath": "/home/willow/code/Software-CA3/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/willow/.nuget/NuGet/NuGet.Config"

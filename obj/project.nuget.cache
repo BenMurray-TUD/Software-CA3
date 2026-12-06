@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "PYP7LEQMl14=",
+  "dgSpecHash": "XdHBNMXwMYk=",
   "success": true,
-  "projectFilePath": "/home/willow/code/software-CA3/software-CA3.csproj",
+  "projectFilePath": "/home/willow/code/Software-CA3/software-CA3.csproj",
   "expectedPackageFiles": [
     "/home/willow/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.14/microsoft.aspnetcore.app.internal.assets.10.0.14.nupkg.sha512"
   ],

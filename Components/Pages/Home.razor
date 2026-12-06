@@ -5,24 +5,56 @@
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
-
-testing 123
-
+@if (list == null)
+{
+	<p><em>Loading...</em></p>
+}
+else
+{
 	<div>
 		@if (found)
 		{
-			<div>Test found</div>
+			<div>
+				Total Number of Cards: @list.total_cards
+			</div>
+			@foreach(Card card in list.data)
+			{
+				<div class="card">
+					<div class="img_area">
+						<img src="https://api.scryfall.com/cards/@card.id/?format=image&version=normal" width="300">
+					</div>
+					<div class="text_area">
+						<div class="name">
+							@card.name
+						</div>
+						<div class="type">
+							@card.type_line
+						</div>
+						@if (card.power != null)
+						{
+							<div class="power">
+								@card.power/@card.toughness
+							</div>
+						}
+						<div class="text">
+							<p>
+								@card.oracle_text
+							</p>
+						</div>
+					</div>
+				</div>
+			}
 		}
 		else
 		{
 			<div>fail</div>
 		}
 	</div>
+}
 @errorMessage
 
 @code {
-	private Root data;
+	private Root list;
 	private bool found;
 	private string? errorMessage;
 
@@ -30,8 +62,10 @@ testing 123
 	{
 		try
 		{
-			string url = "https://api.scryfall.com/cards/manifest";
-			data = await Http.GetFromJsonAsync(Root)(url);
+			string url = "https://api.scryfall.com/cards/search?q=c%3Awhite+mv%3D1";
+			Http.DefaultRequestHeaders.Add("User-Agent", "MTGExampleApp/1.0");
+			Http.DefaultRequestHeaders.Add("Accept", "*/*");
+			list = await Http.GetFromJsonAsync<Root>(url);
 			found = true;
 			errorMessage = String.Empty;
 		}
@@ -42,16 +76,39 @@ testing 123
 		}
 	}
 
+	protected override async Task OnInitializedAsync()
+	{
+		await GetCardsAsync();
+	}
+
+	public class Imgs
+	{
+		public string normal { get; set; }
+	}
+
 	public class Card
 	{
-		<!-- UUID id; -->
-    string name;
-    string collector_number;
-    string lang;
+		public string? id { get; set; }
+		public string? oracle_id { get; set; }
+    	public string? name { get; set; }
+		public string? set_code { get; set; }
+    	public string? collector_number { get; set; }
+    	public string? lang { get; set; }
+
+		public string[]? image_urls { get; set; }
+		
+		public string? mana_cost { get; set; }
+		public string? oracle_text { get; set; }
+		public string? power { get; set; }
+		public string? toughness { get; set; }
+		public string? type_line { get; set; }
 	}
 
 	public class Root
 	{
-		Card cards;
+		public string obj { get; set; }
+		public int total_cards { get; set; }
+		public Card[] data { get; set; }
+		public bool has_more { get; set; }
 	}
 }

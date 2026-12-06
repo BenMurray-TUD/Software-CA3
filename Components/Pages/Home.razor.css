@@ -1,0 +1,56 @@
+div.card {
+  width: 45rem;
+  display: grid;
+  grid-template-areas:
+    "img_area text_area";
+  grid-template-columns: auto 1fr;
+  justify-content: left;
+  gap: 10px;
+  padding: 5px;
+  margin: 5px;
+  background: #0f1014;
+  color: #868690;
+  border: 2px solid #868690;
+}
+
+div.card .img_area {
+  grid-area: img_area;
+}
+
+div.card .text_area {
+  grid-area: text_area;
+  display: grid;
+  grid-template-areas:
+  "name"
+  "type"
+  "value"
+  "text";
+  grid-template-rows: 2rem 1.5rem 1.5rem auto;
+  padding: 2px;
+  gap: 5px;
+}
+
+div.card .name {
+  grid-area: name;
+  font-size: 120%;
+  font-weight: bold;
+  padding: 2px;
+}
+
+div.card .type {
+  grid-area: type;
+  border-top: 2px solid #868690;
+  padding: 2px;
+}
+
+div.card .power {
+  grid-area: value;
+  border-top: 2px solid #868690;
+  padding: 2px;
+}
+
+div.card .text {
+  grid-area: text;
+  border-top: 2px solid #868690;
+  padding: 2px;
+}

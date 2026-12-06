@@ -71,8 +71,6 @@
 /home/willow/code/software-CA3/obj/Debug/net10.0/compressed/op425l8kr1-{0}-cyz5k529gx-cyz5k529gx.gz
 /home/willow/code/software-CA3/obj/Debug/net10.0/compressed/unkm4xykwo-{0}-xmryko9e6j-xmryko9e6j.gz
 /home/willow/code/software-CA3/obj/Debug/net10.0/compressed/lyds1ckm0p-{0}-7d17r9czpp-7d17r9czpp.gz
-/home/willow/code/software-CA3/obj/Debug/net10.0/compressed/mrskzmsiwy-{0}-8t8v0wa40x-8t8v0wa40x.gz
-/home/willow/code/software-CA3/obj/Debug/net10.0/compressed/377teku8ja-{0}-8t8v0wa40x-8t8v0wa40x.gz
 /home/willow/code/software-CA3/obj/Debug/net10.0/staticwebassets.build.json
 /home/willow/code/software-CA3/obj/Debug/net10.0/staticwebassets.build.json.cache
 /home/willow/code/software-CA3/obj/Debug/net10.0/staticwebassets.development.json
@@ -83,3 +81,7 @@
 /home/willow/code/software-CA3/obj/Debug/net10.0/software-CA3.pdb
 /home/willow/code/software-CA3/obj/Debug/net10.0/software-CA3.genruntimeconfig.cache
 /home/willow/code/software-CA3/obj/Debug/net10.0/ref/software-CA3.dll
+/home/willow/code/Software-CA3/obj/Debug/net10.0/software-CA3.sourcelink.json
+/home/willow/code/Software-CA3/obj/Debug/net10.0/scopedcss/Components/Pages/Home.razor.rz.scp.css
+/home/willow/code/Software-CA3/obj/Debug/net10.0/compressed/mrskzmsiwy-{0}-hckliq9ge3-hckliq9ge3.gz
+/home/willow/code/Software-CA3/obj/Debug/net10.0/compressed/377teku8ja-{0}-hckliq9ge3-hckliq9ge3.gz
