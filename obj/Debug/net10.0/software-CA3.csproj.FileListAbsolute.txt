@@ -23,7 +23,6 @@
 /home/willow/code/software-CA3/obj/Debug/net10.0/scopedcss/Components/Layout/ReconnectModal.razor.rz.scp.css
 /home/willow/code/software-CA3/obj/Debug/net10.0/scopedcss/bundle/software-CA3.styles.css
 /home/willow/code/software-CA3/obj/Debug/net10.0/scopedcss/projectbundle/software-CA3.bundle.scp.css
-/home/willow/code/software-CA3/obj/Debug/net10.0/compressed/9ag8j1v13g-{0}-w7mf952350-w7mf952350.gz
 /home/willow/code/software-CA3/obj/Debug/net10.0/compressed/u8fb6ltt9n-{0}-bqjiyaj88i-bqjiyaj88i.gz
 /home/willow/code/software-CA3/obj/Debug/net10.0/compressed/3icqk5mbam-{0}-c2jlpeoesf-c2jlpeoesf.gz
 /home/willow/code/software-CA3/obj/Debug/net10.0/compressed/se47yymm46-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -83,5 +82,6 @@
 /home/willow/code/software-CA3/obj/Debug/net10.0/ref/software-CA3.dll
 /home/willow/code/Software-CA3/obj/Debug/net10.0/software-CA3.sourcelink.json
 /home/willow/code/Software-CA3/obj/Debug/net10.0/scopedcss/Components/Pages/Home.razor.rz.scp.css
-/home/willow/code/Software-CA3/obj/Debug/net10.0/compressed/mrskzmsiwy-{0}-hckliq9ge3-hckliq9ge3.gz
-/home/willow/code/Software-CA3/obj/Debug/net10.0/compressed/377teku8ja-{0}-hckliq9ge3-hckliq9ge3.gz
+/home/willow/code/Software-CA3/obj/Debug/net10.0/compressed/9ag8j1v13g-{0}-u6hdnz7opl-u6hdnz7opl.gz
+/home/willow/code/Software-CA3/obj/Debug/net10.0/compressed/mrskzmsiwy-{0}-umw98ksjjb-umw98ksjjb.gz
+/home/willow/code/Software-CA3/obj/Debug/net10.0/compressed/377teku8ja-{0}-umw98ksjjb-umw98ksjjb.gz

@@ -362,6 +362,54 @@ main[b-9jto940fda] {
     }
 }
 /* /Components/Pages/Home.razor.rz.scp.css */
+div.main[b-gmd6qkdo36] {
+  display: grid;
+  grid-template-areas:
+    "filter_area list_area";
+    grid-template-columns: 20rem auto;
+    gap: 50px;
+    justify-content: center;
+}
+
+div.main .filter_menu[b-gmd6qkdo36] {
+  grid-area: filter_area;
+  background: #868690;
+  color: #0f1014;
+  padding: 5px;
+  justify-content: left;
+}
+
+div.filter_menu .current_filters[b-gmd6qkdo36] {
+  display: grid;
+  padding: 5px;
+  margin: 5px;
+  background: gray;
+  border: 2px solid black;
+  border-radius: 5px;
+}
+
+div.filter_menu .filter_h4[b-gmd6qkdo36] {
+  border-top: 2px solid black;
+  margin-top: 25px;
+}
+
+div.filter_menu .mana_buttons[b-gmd6qkdo36] {
+  display: grid;
+  padding: 5px;
+}
+
+div.filter_menu .mana_button[b-gmd6qkdo36] {
+  background: #0f1014;
+  color: #868690;
+  padding: 5px 10px 5px 10px;
+  aline-text: center;
+}
+
+div.main .card_list[b-gmd6qkdo36] {
+  grid-area: list_area;
+  justify-content: left;
+}
+
 div.card[b-gmd6qkdo36] {
   width: 45rem;
   display: grid;
@@ -372,9 +420,9 @@ div.card[b-gmd6qkdo36] {
   gap: 10px;
   padding: 5px;
   margin: 5px;
-  background: #0f1014;
-  color: #868690;
-  border: 2px solid #868690;
+  background: #868690;
+  color: #0f1014;
+  border: 2px solid #7c829d;
 }
 
 div.card .img_area[b-gmd6qkdo36] {

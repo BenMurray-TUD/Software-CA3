@@ -1,68 +1,113 @@
 ﻿@page "/"
+@rendermode InteractiveServer
 @inject HttpClient Http
 
 @using System.Runtime.Serialization;
 
 <PageTitle>Home</PageTitle>
 
-@if (list == null)
-{
-	<p><em>Loading...</em></p>
-}
-else
-{
-	<div>
-		@if (found)
-		{
-			<div>
-				Total Number of Cards: @list.total_cards
+<div class="main">
+	<div class="filter_menu">
+		<div>
+			<h4>Search:</h4>
+			<input @bind="search_value" placeholder="Search...">
+			<button @onclick="Search">Search</button>
+		
+			<h4 class="filter_h4">Filters:</h4>
+			<div class="current_filters">
+				<div>- @mana_search mana</div>
+				@if (type_search != "")
+				{
+					<div>- @type_search</div>
+				}
 			</div>
-			@foreach(Card card in list.data)
-			{
-				<div class="card">
-					<div class="img_area">
-						<img src="https://api.scryfall.com/cards/@card.id/?format=image&version=normal" width="300">
-					</div>
-					<div class="text_area">
-						<div class="name">
-							@card.name
-						</div>
-						<div class="type">
-							@card.type_line
-						</div>
-						@if (card.power != null)
-						{
-							<div class="power">
-								@card.power/@card.toughness
-							</div>
-						}
-						<div class="text">
-							<p>
-								@card.oracle_text
-							</p>
-						</div>
-					</div>
-				</div>
-			}
+
+			<h4 class="filter_h4">Mana:</h4>
+			<div class="mana_buttons">
+				<button class="mana_button" @onclick="setManaWhite">White</button>
+				<button class="mana_button" @onclick="setManaRed">Red</button>
+				<button class="mana_button" @onclick="setManaBlue">Blue</button>
+				<button class="mana_button" @onclick="setManaGreen">Green</button>
+				<button class="mana_button" @onclick="setManaBlack">Black</button>
+			</div>
+
+			<h4 class="filter_h4">Type:</h4>
+			<div class="mana_buttons">
+				<button class="mana_button" @onclick="setTypeCreature">Creature</button>
+				<button class="mana_button" @onclick="setTypeInstant">Instant</button>
+				<button class="mana_button" @onclick="setTypeClear">All</button>
+			</div>
+		</div>
+	</div>
+	<div class="card_list">
+		@if (list == null)
+		{
+			<p><em>Loading...</em></p>
 		}
 		else
 		{
-			<div>fail</div>
+			@if (found)
+			{
+				@foreach(Card card in list.data)
+				{
+					<div class="card">
+						<div class="img_area">
+							<img src="https://api.scryfall.com/cards/@card.id/?format=image&version=normal" width="300">
+						</div>
+						<div class="text_area">
+							<div class="name">
+								@card.name
+							</div>
+							<div class="type">
+								@card.type_line
+							</div>
+							@if (card.power != null)
+							{
+								<div class="power">
+									@card.power/@card.toughness
+								</div>
+							}
+							<div class="text">
+								<p>
+									@card.oracle_text
+								</p>
+							</div>
+						</div>
+					</div>
+				}
+			}
+			else
+			{
+				<div>fail</div>
+			}
 		}
+		@errorMessage
 	</div>
-}
-@errorMessage
+</div>
 
 @code {
 	private Root list;
 	private bool found;
 	private string? errorMessage;
 
+	private string search_value = "";
+
+	private string mana_search = "R";
+	private string type_search = "";
+
 	private async Task GetCardsAsync()
 	{
 		try
 		{
-			string url = "https://api.scryfall.com/cards/search?q=c%3Awhite+mv%3D1";
+			string url = "https://api.scryfall.com/cards/search?q=m:" + mana_search;
+			if (type_search != "")
+			{
+				url = url + "+t:" + type_search;
+			}
+			if (search_value != "")
+			{
+				url = url + "+name:" + search_value;
+			}
 			Http.DefaultRequestHeaders.Add("User-Agent", "MTGExampleApp/1.0");
 			Http.DefaultRequestHeaders.Add("Accept", "*/*");
 			list = await Http.GetFromJsonAsync<Root>(url);
@@ -81,9 +126,62 @@ else
 		await GetCardsAsync();
 	}
 
-	public class Imgs
+	private async Task setManaWhite()
 	{
-		public string normal { get; set; }
+		mana_search = "W";
+		await GetCardsAsync();
+	}
+
+	private async Task setManaRed()
+	{
+		mana_search = "R";
+		await GetCardsAsync();
+	}
+
+	private async Task setManaBlue()
+	{
+		mana_search = "U";
+		await GetCardsAsync();
+	}
+
+	private async Task setManaGreen()
+	{
+		mana_search = "G";
+		await GetCardsAsync();
+	}
+	private async Task setManaBlack()
+	{
+		mana_search = "B";
+		await GetCardsAsync();
+	}
+
+	private async Task setManaClear()
+	{
+		mana_search = "";
+		await GetCardsAsync();
+	}
+
+	private async Task setTypeCreature()
+	{
+		type_search = "creature";
+		await GetCardsAsync();
+	}
+
+	private async Task setTypeInstant()
+	{
+		type_search = "instant";
+		await GetCardsAsync();
+	}
+
+	private async Task setTypeClear()
+	{
+		type_search = "";
+		await GetCardsAsync();
+	}
+
+	private async Task Search()
+	{
+		await GetCardsAsync();
 	}
 
 	public class Card

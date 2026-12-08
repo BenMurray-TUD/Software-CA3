@@ -1,3 +1,51 @@
+div.main {
+  display: grid;
+  grid-template-areas:
+    "filter_area list_area";
+    grid-template-columns: 20rem auto;
+    gap: 50px;
+    justify-content: center;
+}
+
+div.main .filter_menu {
+  grid-area: filter_area;
+  background: #868690;
+  color: #0f1014;
+  padding: 5px;
+  justify-content: left;
+}
+
+div.filter_menu .current_filters {
+  display: grid;
+  padding: 5px;
+  margin: 5px;
+  background: gray;
+  border: 2px solid black;
+  border-radius: 5px;
+}
+
+div.filter_menu .filter_h4 {
+  border-top: 2px solid black;
+  margin-top: 25px;
+}
+
+div.filter_menu .mana_buttons {
+  display: grid;
+  padding: 5px;
+}
+
+div.filter_menu .mana_button {
+  background: #0f1014;
+  color: #868690;
+  padding: 5px 10px 5px 10px;
+  aline-text: center;
+}
+
+div.main .card_list {
+  grid-area: list_area;
+  justify-content: left;
+}
+
 div.card {
   width: 45rem;
   display: grid;
@@ -8,9 +56,9 @@ div.card {
   gap: 10px;
   padding: 5px;
   margin: 5px;
-  background: #0f1014;
-  color: #868690;
-  border: 2px solid #868690;
+  background: #868690;
+  color: #0f1014;
+  border: 2px solid #7c829d;
 }
 
 div.card .img_area {
