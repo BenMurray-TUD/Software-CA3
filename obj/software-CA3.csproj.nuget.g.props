@@ -13,6 +13,7 @@
     <SourceRoot Include="/home/willow/.nuget/packages/" />
   </ItemGroup>
   <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
+    <Import Project="$(NuGetPackageRoot)selenium.webdriver/4.54.0/buildTransitive/Selenium.WebDriver.props" Condition="Exists('$(NuGetPackageRoot)selenium.webdriver/4.54.0/buildTransitive/Selenium.WebDriver.props')" />
     <Import Project="$(NuGetPackageRoot)microsoft.aspnetcore.app.internal.assets/10.0.14/build/Microsoft.AspNetCore.App.Internal.Assets.props" Condition="Exists('$(NuGetPackageRoot)microsoft.aspnetcore.app.internal.assets/10.0.14/build/Microsoft.AspNetCore.App.Internal.Assets.props')" />
   </ImportGroup>
 </Project>
